@@ -34,8 +34,8 @@ Alex is a 32–year–old café owner and mother of two school-aged children. Sh
 | IHI | 8003608500344031 | *Yes |
 | MEDICARE NO | 29548194011 | *Yes |
 | Address (Patient) | 42 Macquarie St, Bathurst, NSW 2795 | No |
-| Phone Number | 0412-345-678 | No |
-| Email | [alex.thompson@cafe.com](mailto:alex.thompson@cafe.com) | No |
+| Phone Number | 0491 575 254 | No |
+| Email | [alex.thompson@example.net](mailto:alex.thompson@example.net) | No |
 | Notification Source | National Cancer Screening Register (HPI-O: TBD) | *Yes |
 | Notification Details | Reminder: Cervical Screening overdue; Issued: 2025-09-30, 08:00 AM; Via: MyHealth App | *Yes |
 | e-Request ID | REQ-2025-10-001 | *Yes |
@@ -79,8 +79,8 @@ Alex books a cervical screening at her local collection centre using the MyHealt
 | IHI | 8003608500344031 | *Yes |
 | MEDICARE NO | 29548194011 | *Yes |
 | Address (Patient) | 42 Macquarie St, Bathurst, NSW 2795 | No |
-| Phone Number | 0412-345-678 | No |
-| Email | [alex.thompson@cafe.com](mailto:alex.thompson@cafe.com) | No |
+| Phone Number | 0491 575 254 | No |
+| Email | [alex.thompson@example.net](mailto:alex.thompson@example.net) | No |
 | e-Request ID | REQ-2025-10-001 | *Yes |
 | Request Type | Cervical Screening (National Cervical Screening Program) | *Yes |
 | Booking Details | Pathology Centre: Bathurst Pathology, 10 George St, Bathurst, NSW 2795; 2025-10-01, 9:00 AM; Booked via MyHealth App | *Yes |
@@ -464,3 +464,4 @@ Alex is referred for physiotherapy and counselling, booked through the Provider 
 | 2026-08-20 | All IHI/MEDICARE NO/HPI-O/HPI-I placeholders in the section tables replaced with the real Services Australia / Healthcare Identifiers Service test data values used in the FHIR resources | Story's placeholders were not valid identifiers |
 | 2026-08-20 | National Cancer Screening Register (HPI-O), Sarah Taylor (HPI-I), Australian Institute of Health and Welfare (HPI-O): placeholders (2222-1111-0000-9999 / 1010-2020-3030-4040 / 0000-1111-2222-3333) → **TBD** | No FHIR resource built yet for these three entities |
 | 2026-08-20 | Dr. Chris Lee and Dr. Jane Smith's shared placeholder HPI-I (5555-6666-7777-8888) → distinct real HPI-I values | Two clinicians cannot share one HPI-I |
+| 2026-12-01 | Patient phone number changed from **0412-345-678** to **0491 575 254**; email changed from **alex.thompson@cafe.com** to **alex.thompson@example.net** (also in `Patient-thompson-alex.json`, both AU PS Bundles and the discharge summary PDF, replacing `alex.thompson@myownpersonaldomain.com`) | The original number is outside the ACMA ranges reserved for fictional use and the original domains are registered, so both could reach real people (#249, #261). The new values match the Patient resource and use an ACMA reserved mobile and an RFC 2606 reserved domain. Pending story-owner confirmation |
