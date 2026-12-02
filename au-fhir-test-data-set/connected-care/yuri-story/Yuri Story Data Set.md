@@ -39,7 +39,7 @@ While visiting family in the ACT, Yuri experiences a fall. His daughter, who hel
 | MEDICARE NO | 69519628011 | *Yes |
 | Address (Patient, Home) | 17 Goldfields Rd, Kalgoorlie, WA 6430 | No |
 | Address (Temporary) | 25 Canberra Ave, Griffith, ACT 2603 | No |
-| Family Contact | Sofia Petrov (Daughter); Phone: 0413-456-789; Email: sofia.petrov@email.com | *Yes |
+| Family Contact | Sofia Petrov (Daughter); Phone: (08) 7010 4567; Email: sofia.petrov@example.net | *Yes |
 | Consent Management | Access: Sofia granted view-only for ED episode, discharge, bookings; Scope: T2DM management, emergency care; Consent Date: 2025-09-30 | *Yes |
 | Notification ID | NOTIF-2025-10-000 | *Yes |
 | Notification Details | Alert: ED Admission; Location: Garran Hospital (HPI-O: 8003629900046265); Status: Admitted, suspected hypoglycaemia; Time: 2025-10-01, 15:30 PM; Via: MyHealth App; Note: Possible drug interaction, review meal timing | *Yes |
@@ -77,8 +77,8 @@ After a dizzy spell and fall in Canberra, Yuri calls HealthDirect with help from
 | IHI | 8003608500344049 | *Yes |
 | MEDICARE NO | 69519628011 | *Yes |
 | Address (Patient) | 17 Goldfields Rd, Kalgoorlie, WA 6430 | No |
-| Phone Number | 08-9022-5678 | No |
-| Emergency Contact | Daughter: Sofia Petrov, 0413-456-789 | *Yes |
+| Phone Number | (08) 5550 4441 | No |
+| Emergency Contact | Daughter: Sofia Petrov, (08) 7010 4567 | *Yes |
 | Call Date/Time | 2025-10-01, 14:30 PM | *Yes |
 | Reason for Encounter | Fall after dizzy spell; Suspected hypoglycaemia | *Yes |
 | Shared Care Plan ID | SCP-2025-10-023 | *Yes |
@@ -350,3 +350,6 @@ Yuri's care coordinator uses the Provider Directory to book occupational therapy
 | 2026-09-23 | Patient IHI updated from placeholder 1234-5678-9012-3456 to **8003608500344049** | Aligned to actual Services Australia test data from Patient-petrov-yuri.json |
 | 2026-09-23 | Patient Medicare No updated from placeholder 3456 789 012 1 to **69519628011** | Aligned to actual Services Australia test data from Patient-petrov-yuri.json |
 | 2026-09-23 | All HPI-O and HPI-I placeholders in data outline replaced with real Services Australia / Healthcare Identifiers Service test data values | Ensures consistency between story outline and actual resource files; supports accurate reference matching |
+| 2026-12-01 | Patient phone number changed from **08-9022-5678** to **(08) 5550 4441** | The original number is outside the ACMA ranges reserved for fictional use (#249). The new value matches the home phone in `Patient-petrov-yuri.json`. Pending story-owner confirmation |
+| 2026-12-01 | Sofia Petrov (daughter) phone changed from **0413-456-789** to **(08) 7010 4567**; email changed from **sofia.petrov@email.com** to **sofia.petrov@example.net** | The original number is outside the ACMA ranges reserved for fictional use and email.com is a registered domain (#249). All ACMA reserved mobiles are already used by other personas in this repository, so an unused ACMA reserved WA landline is used instead; example.net is reserved by RFC 2606. Pending story-owner confirmation |
+| 2026-12-01 | Linda Hayes (Nurse Practitioner) work phone changed from **(02) 62348907** to **(02) 5550 8907** in `Practitioner-hayes-linda.json` and `PractitionerRole-nursepractitioner-hayes-linda.json` | The original is a Canberra number outside the ACMA ranges reserved for fictional use (#249, #261). Pending story-owner confirmation |

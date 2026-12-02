@@ -180,7 +180,7 @@
         },
         "text": {
           "status": "generated",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Alex Thompson</b> Female, DoB: 1993-05-15</p><table class=\"grid\"><tr><td>Contact Detail</td><td><ul><li>ph: (02) 5550 1155 (Work)</li><li>ph: 0491 575 254 (Mobile)</li><li><a href=\"mailto:alex.thompson@myownpersonaldomain.com\">alex.thompson@myownpersonaldomain.com</a></li><li>ph: (02) 5550 6545 (Home)</li><li>42 Macquarie St Bathurst NSW 2795 AU</li></ul></td></tr><tr><td>Australian Indigenous Status</td><td>Not stated/inadequately described</td></tr></table></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Alex Thompson</b> Female, DoB: 1993-05-15</p><table class=\"grid\"><tr><td>Contact Detail</td><td><ul><li>ph: (02) 5550 1155 (Work)</li><li>ph: 0491 575 254 (Mobile)</li><li><a href=\"mailto:alex.thompson@example.net\">alex.thompson@example.net</a></li><li>ph: (02) 5550 6545 (Home)</li><li>42 Macquarie St Bathurst NSW 2795 AU</li></ul></td></tr><tr><td>Australian Indigenous Status</td><td>Not stated/inadequately described</td></tr></table></div>"
         },
         "extension": [
           {
@@ -242,7 +242,7 @@
           },
           {
             "system": "email",
-            "value": "alex.thompson@myownpersonaldomain.com",
+            "value": "alex.thompson@example.net",
             "use": "home"
           },
           {
