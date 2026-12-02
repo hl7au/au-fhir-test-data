@@ -95,6 +95,26 @@ def test_references_inside_contained_resources_are_checked(repo):
     ]
 
 
+def test_list_entry_item_references_are_checked(repo):
+    repo("List-l1.json", {
+        "resourceType": "List", "id": "l1", "status": "current", "mode": "working",
+        "entry": [{"item": {"reference": "Condition/missing"}}],
+    })
+    assert problems(repo.root) == [
+        ("List-l1.json", "Reference 'Condition/missing': not found in any resource."),
+    ]
+
+
+def test_composition_section_entry_references_are_checked(repo):
+    repo("Composition-c1.json", {
+        "resourceType": "Composition", "id": "c1",
+        "section": [{"section": [{"entry": [{"reference": "Condition/missing"}]}]}],
+    })
+    assert problems(repo.root) == [
+        ("Composition-c1.json", "Reference 'Condition/missing': not found in any resource."),
+    ]
+
+
 def document_bundle(entries, **fields):
     return {"resourceType": "Bundle", "id": "b1", "type": "document", "entry": entries, **fields}
 
@@ -131,12 +151,61 @@ def test_bundle_attachment_urn_uuid(repo):
     ]
 
 
-def test_bundle_relative_reference_falls_back_to_repository(repo):
+def test_non_document_bundle_relative_reference_falls_back_to_repository(repo):
     repo("Patient-p1.json", patient())
+    repo("Bundle-b1.json", document_bundle(
+        [{"fullUrl": "urn:uuid:aaaa", "resource": {"resourceType": "Composition", "id": "c", "subject": {"reference": "Patient/p1"}}}],
+        type="collection",
+    ))
+    assert problems(repo.root) == []
+
+
+def severities(root):
+    return [(p.severity, p.message) for p in Checker(root).run()]
+
+
+@pytest.mark.parametrize("element", [
+    {"subject": {"reference": "Patient/p1"}},
+    {"encounter": {"reference": "Encounter/e1"}},
+    {"author": [{"reference": "Practitioner/pr1"}]},
+    {"attester": [{"mode": "legal", "party": {"reference": "Practitioner/pr1"}}]},
+    {"custodian": {"reference": "Organization/o1"}},
+    {"event": [{"detail": [{"reference": "Observation/ob1"}]}]},
+    {"section": [{"author": [{"reference": "Practitioner/pr1"}]}]},
+    {"section": [{"focus": {"reference": "Patient/p1"}}]},
+    {"section": [{"section": [{"entry": [{"reference": "Observation/ob1"}]}]}]},
+])
+def test_document_composition_references_must_be_in_the_bundle(repo, element):
+    for resource_type, id in [("Patient", "p1"), ("Encounter", "e1"), ("Practitioner", "pr1"),
+                              ("Organization", "o1"), ("Observation", "ob1")]:
+        repo(f"{resource_type}-{id}.json", {"resourceType": resource_type, "id": id})
+    repo("Bundle-b1.json", document_bundle([
+        {"fullUrl": "urn:uuid:aaaa", "resource": {"resourceType": "Composition", "id": "c", **element}},
+    ]))
+    [(severity, message)] = severities(repo.root)
+    assert severity == "error"
+    assert "must be an entry in the document Bundle" in message
+
+
+def test_document_composition_reference_resolves_by_entry_type_and_id(repo):
     repo("Bundle-b1.json", document_bundle([
         {"fullUrl": "urn:uuid:aaaa", "resource": {"resourceType": "Composition", "id": "c", "subject": {"reference": "Patient/p1"}}},
+        {"fullUrl": "urn:uuid:bbbb", "resource": patient()},
     ]))
     assert problems(repo.root) == []
+
+
+def test_document_other_references_outside_the_bundle_are_warnings(repo):
+    repo("Organization-o1.json", {"resourceType": "Organization", "id": "o1"})
+    repo("Bundle-b1.json", document_bundle([
+        {"fullUrl": "urn:uuid:aaaa", "resource": {"resourceType": "Composition", "id": "c", "subject": {"reference": "urn:uuid:bbbb"}}},
+        {"fullUrl": "urn:uuid:bbbb", "resource": patient(managingOrganization={"reference": "Organization/o1"})},
+        {"fullUrl": "urn:uuid:cccc", "resource": {"resourceType": "Condition", "id": "c1", "recorder": {"reference": "Practitioner/missing"}}},
+    ]))
+    assert severities(repo.root) == [
+        ("warning", "Reference 'Organization/o1': not in the document Bundle, so a consumer of the document cannot resolve it."),
+        ("error", "Reference 'Practitioner/missing': not found in any resource."),
+    ]
 
 
 def test_bundle_entries_are_not_visible_outside_the_bundle(repo):
@@ -156,11 +225,43 @@ def test_urn_uuid_outside_bundle(repo):
 
 @pytest.mark.parametrize("reference, message", [
     ("https://example.org/fhir/Patient/p1", "not a relative Type/id reference, so it cannot be resolved against the test data."),
-    ("Patient?identifier=123", "conditional references cannot be resolved against the test data."),
+    ("Patient?identifier=123", "conditional references are only allowed in a transaction Bundle, and cannot be resolved against the test data."),
 ])
 def test_unresolvable_reference_shapes(repo, reference, message):
     repo("Condition-c1.json", {"resourceType": "Condition", "id": "c1", "subject": {"reference": reference}})
     assert problems(repo.root) == [("Condition-c1.json", f"Reference '{reference}': {message}")]
+
+
+def transaction_bundle(reference, type="transaction"):
+    return {"resourceType": "Bundle", "id": "t1", "type": type, "entry": [
+        {"fullUrl": "urn:uuid:aaaa", "resource": {
+            "resourceType": "ServiceRequest", "id": "sr", "subject": {"reference": reference},
+        }, "request": {"method": "POST", "url": "ServiceRequest"}},
+    ]}
+
+
+def test_transaction_bundle_accepts_conditional_references(repo):
+    repo("Bundle-t1.json", transaction_bundle("Patient?identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608000000570"))
+    assert problems(repo.root) == []
+
+
+@pytest.mark.parametrize("bundle_type", ["batch", "collection", "document", "searchset"])
+def test_conditional_references_outside_a_transaction_are_errors(repo, bundle_type):
+    repo("Bundle-t1.json", transaction_bundle("Patient?identifier=123", type=bundle_type))
+    assert [p.severity for p in Checker(repo.root).run()] == ["error"]
+
+
+@pytest.mark.parametrize("reference", ["?identifier=123", "patient?identifier=123", "Patient?"])
+def test_transaction_bundle_rejects_malformed_conditional_references(repo, reference):
+    repo("Bundle-t1.json", transaction_bundle(reference))
+    assert [p.severity for p in Checker(repo.root).run()] == ["error"]
+
+
+def test_transaction_bundle_still_checks_other_references(repo):
+    repo("Bundle-t1.json", transaction_bundle("Patient/missing"))
+    assert problems(repo.root) == [
+        ("Bundle-t1.json", "Reference 'Patient/missing': not found in any resource."),
+    ]
 
 
 def test_duplicate_resource_ids_across_folders(repo):
@@ -186,6 +287,13 @@ def test_invalid_json_and_non_fhir_files(repo):
     assert [path for path, _ in problems(repo.root)] == ["broken.json"]
 
 
+def test_dot_directories_are_not_scanned(repo):
+    repo(".github/validate/testdata/output.json", {"resourceType": "Bundle", "type": "collection"})
+    repo(".claude/worktrees/x/Patient-p1.json", patient())
+    repo("Patient-p1.json", patient())
+    assert problems(repo.root) == []
+
+
 def test_quarantine_matches_repo_relative_paths_and_globs(repo):
     repo("au-core/Condition-c1.json", {"resourceType": "Condition", "id": "c1", "subject": {"reference": "Patient/missing"}})
     repo("au-ps/Condition-c1.json", {"resourceType": "Condition", "id": "c2", "subject": {"reference": "Patient/missing"}})
@@ -208,5 +316,35 @@ def test_main_exit_code_and_step_summary(repo, tmp_path_factory, monkeypatch, ca
 
     repo("Condition-c1.json", {"resourceType": "Condition", "id": "c1", "subject": {"reference": "Patient/missing"}})
     assert main([str(repo.root), "--quarantine", str(quarantine)]) == 1
-    assert "| Condition-c1.json | Reference 'Patient/missing': not found in any resource. |" in summary.read_text()
-    assert "Condition-c1.json: Reference 'Patient/missing'" in capsys.readouterr().out
+    assert "| Condition-c1.json | error | Reference 'Patient/missing': not found in any resource. |" in summary.read_text()
+    assert "Condition-c1.json: error: Reference 'Patient/missing'" in capsys.readouterr().out
+
+
+def test_main_exits_zero_when_only_warnings(repo, tmp_path_factory, monkeypatch, capsys):
+    summary = tmp_path_factory.mktemp("gh") / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    repo("Organization-o1.json", {"resourceType": "Organization", "id": "o1"})
+    repo("Bundle-b1.json", document_bundle([
+        {"fullUrl": "urn:uuid:aaaa", "resource": patient(managingOrganization={"reference": "Organization/o1"})},
+    ]))
+    assert main([str(repo.root), "--quarantine", "/nonexistent"]) == 0
+    assert "0 error(s) and 1 warning(s) found." in summary.read_text()
+    assert "Bundle-b1.json: warning: Reference 'Organization/o1'" in capsys.readouterr().out
+
+
+def test_main_prints_github_annotations(repo, monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.chdir(repo.root.parent)
+    repo("data/a,b:c%.json", {"resourceType": "Condition", "id": "c1", "subject": {"reference": "Patient/50%\nx"}})
+    assert main([repo.root.name, "--quarantine", "/nonexistent"]) == 1
+    out = capsys.readouterr().out.splitlines()
+    assert f"::error file={repo.root.name}/data/a%2Cb%3Ac%25.json::Reference 'Patient/50%25%0Ax': " \
+           "not a relative Type/id reference, so it cannot be resolved against the test data." in out
+
+
+def test_main_prints_no_annotations_outside_github_actions(repo, monkeypatch, capsys):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    repo("Condition-c1.json", {"resourceType": "Condition", "id": "c1", "subject": {"reference": "Patient/missing"}})
+    main([str(repo.root), "--quarantine", "/nonexistent"])
+    assert "::error" not in capsys.readouterr().out
