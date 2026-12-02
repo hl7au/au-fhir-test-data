@@ -7,7 +7,7 @@
   "language": "en-AU",
   "identifier": {
     "system": "urn:ietf:rfc:3986",
-    "value": "urn:uuid:7e2b9c4d-1a3f-4b6e-8d20-5c9a1f3e7b01"
+    "value": "urn:uuid:312edfe2-3eaf-4410-aa37-520ccb720924"
   },
   "type": "document",
   "timestamp": "2022-02-12T10:00:00+10:00",
@@ -360,8 +360,8 @@
         "patient": {
           "reference": "urn:uuid:2b7e1f4c-3d0a-4f8b-8c26-9e5d3a7b1f03"
         },
-        "onsetDateTime": "2023-02-12",
-        "recordedDate": "2023-04-24",
+        "onsetDateTime": "2021-02-12",
+        "recordedDate": "2021-04-24",
         "recorder": {
           "reference": "urn:uuid:5f0c3b8e-2d7a-4c1f-9e6b-8a4d2c7f1e13"
         },
@@ -532,7 +532,7 @@
                 }
               ]
             },
-            "system": "http://ns.electronichealth.net.au/id/hpio-scoped/report/1.0/8003628233373131",
+            "system": "http://ns.electronichealth.net.au/id/hpio-scoped/report/1.0/8003623233373348",
             "value": "68-156789-BMD-02",
             "assigner": {
               "display": "Fishermans Reach Radiology"
@@ -547,7 +547,7 @@
                 }
               ]
             },
-            "system": "http://ns.electronichealth.net.au/id/hpio-scoped/report/1.0/8003628233373131",
+            "system": "http://ns.electronichealth.net.au/id/hpio-scoped/report/1.0/8003623233373348",
             "value": "68-156789",
             "assigner": {
               "display": "Fishermans Reach Radiology"
@@ -812,49 +812,7 @@
             "postalCode": "2537"
           }
         ],
-        "gender": "male",
-        "qualification": [
-          {
-            "extension": [
-              {
-                "extension": [
-                  {
-                    "url": "ahpraProfession",
-                    "valueCodeableConcept": {
-                      "text": "Medical Practitioner"
-                    }
-                  }
-                ],
-                "url": "http://hl7.org.au/fhir/StructureDefinition/ahpraprofession-details"
-              }
-            ],
-            "identifier": [
-              {
-                "type": {
-                  "coding": [
-                    {
-                      "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
-                      "code": "AHPRA",
-                      "display": "Australian Health Practitioner Regulation Agency Registration Number"
-                    }
-                  ],
-                  "text": "Ahpra Registration Number"
-                },
-                "system": "http://hl7.org.au/id/ahpra-registration-number",
-                "value": "HAC0000000042"
-              }
-            ],
-            "code": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0360",
-                  "code": "AHPRA",
-                  "display": "Ahpra Registration"
-                }
-              ]
-            }
-          }
-        ]
+        "gender": "male"
       }
     },
     {
