@@ -423,7 +423,7 @@
         "id": "bmd",
         "meta": {
           "profile":[
-            "http://hl7.org.au/fhir/StructureDefinition/au-imagingresult"
+            "http://hl7.org.au/fhir/StructureDefinition/au-imagingresult",
             "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-radiology-uv-ips"
           ]
         },
