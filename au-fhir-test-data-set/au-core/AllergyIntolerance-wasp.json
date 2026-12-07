@@ -32,7 +32,7 @@
       {
         "system": "http://snomed.info/sct",
         "code": "256440004",
-        "display": "Wasp venom"
+        "display": "Vespidae venom"
       }
     ]
   },
@@ -50,7 +50,7 @@
           {
             "system": "http://snomed.info/sct",
             "code": "256440004",
-            "display": "Wasp venom"
+            "display": "Vespidae venom"
           }
         ]
       },
