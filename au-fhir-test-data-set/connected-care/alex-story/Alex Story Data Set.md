@@ -245,7 +245,7 @@ Before admission, Alex completes a pre-admission checklist in MyHealth. On the d
 | Notes Details | Anaesthesia: General; Procedure: Successful; Blood Loss: 100 mL; Complications: None | *Yes |
 | Discharge Summary ID | DS-2025-11-013 | *Yes |
 | Discharge Date | 2025-11-01, 16:00 PM | *Yes |
-| Summary Key Points | Meds: Ibuprofen 400 mg every 6–8 hours PRN (max 2.4 g/day) x5 days; Paracetamol 500 mg every 6 hours PRN (max 4 g/day) x5 days; Non-Pharmacologic: Heating pad, deep breathing, hydration; Restrictions: No lifting >5 kg; Follow-up: GP in 7 days | *Yes |
+| Summary Key Points | Meds: Ibuprofen 400 mg every 6–8 hours PRN (max 2.4 g/day) x5 days; Paracetamol 500 mg every 6 hours PRN (max 4 g/day) x5 days; Oxycodone 5 mg PRN (max 4/day) x3 days; Non-Pharmacologic: Heating pad, deep breathing, hydration; Restrictions: No lifting >5 kg; Follow-up: GP in 7 days | *Yes |
 | Follow-Up Appointments | Auto-generated: GP (2025-11-08), Physio (2025-11-10), Counselling (2025-11-15); In MyHealth App | *Yes |
 | Image Viewer Access | Intra-op images attached; Viewed by: Surgical Team (HPI-O: 8003628233379211) | No |
 | Publication Status | Published: Shared Care Plan; Notified: GP, Specialist, Patient | *Yes |
@@ -464,3 +464,4 @@ Alex is referred for physiotherapy and counselling, booked through the Provider 
 | 2026-08-20 | All IHI/MEDICARE NO/HPI-O/HPI-I placeholders in the section tables replaced with the real Services Australia / Healthcare Identifiers Service test data values used in the FHIR resources | Story's placeholders were not valid identifiers |
 | 2026-08-20 | National Cancer Screening Register (HPI-O), Sarah Taylor (HPI-I), Australian Institute of Health and Welfare (HPI-O): placeholders (2222-1111-0000-9999 / 1010-2020-3030-4040 / 0000-1111-2222-3333) → **TBD** | No FHIR resource built yet for these three entities |
 | 2026-08-20 | Dr. Chris Lee and Dr. Jane Smith's shared placeholder HPI-I (5555-6666-7777-8888) → distinct real HPI-I values | Two clinicians cannot share one HPI-I |
+| 2026-12-07 | Section 4 Hospital, Summary Key Points Meds: added **Oxycodone 5 mg PRN (max 4/day) x3 days** | Late addition to the story; already in the Discharge Summary but missing from Section 4 Hospital. |
