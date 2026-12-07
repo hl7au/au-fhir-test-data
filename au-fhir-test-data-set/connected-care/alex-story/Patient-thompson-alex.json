@@ -71,7 +71,7 @@
     },
     {
       "system": "email",
-      "value": "alex.thompson@myownpersonaldomain.com"
+      "value": "alex.thompson@example.net"
     }
   ],
   "gender": "female",
